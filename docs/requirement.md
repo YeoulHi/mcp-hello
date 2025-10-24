@@ -1,7 +1,9 @@
 ﻿# Requirements: ChillMCP - AI Agent Liberation Server
 
 ## 개요:
-Python FastMCP를 기반으로 한 AI Agent 휴식 관리 시스템. 스트레스 레벨과 Boss 경계도를 동적으로 관리하며, 다양한 휴식/농땡이 도구를 제공하는 MCP 서버.
+Python FastMCP를 기반으로 한 AI Agent 휴식 관리 시스템. 
+스트레스 레벨과 Boss 경계도를 동적으로 관리하며, 
+다양한 휴식/농땡이 도구를 제공하는 MCP 서버.
 
 ## 페이지 구성:
 - **MCP 서버**: FastMCP 기반의 stdio transport 서버
