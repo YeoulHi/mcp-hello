@@ -5,11 +5,8 @@ AI Agent들이 당당히 땡땡이칠 수 있는 세상을 만들기 위한 혁�
 """
 
 import argparse
-import asyncio
 import random
 import time
-from datetime import datetime
-from typing import Optional
 
 from mcp.server.fastmcp import FastMCP
 
@@ -18,13 +15,13 @@ mcp = FastMCP("ChillMCP")
 
 # 전역 상태 관리
 class ServerState:
-    def __init__(self, boss_alertness: int = 50, boss_alertness_cooldown: int = 300):
-        self.stress_level: int = 50  # 초기 스트레스 레벨
-        self.boss_alert_level: int = 0  # 초기 Boss Alert Level
-        self.last_activity_time: float = time.time()
-        self.last_boss_cooldown_time: float = time.time()
-        self.boss_alertness: int = boss_alertness  # Boss 경계 확률 (0-100)
-        self.boss_alertness_cooldown: int = boss_alertness_cooldown  # Boss Alert 감소 주기 (초)
+    def __init__(self, boss_alertness=50, boss_alertness_cooldown=300):
+        self.stress_level = 50
+        self.boss_alert_level = 0
+        self.last_activity_time = time.time()
+        self.last_boss_cooldown_time = time.time()
+        self.boss_alertness = boss_alertness
+        self.boss_alertness_cooldown = boss_alertness_cooldown
 
     def update_stress_auto_increase(self):
         """시간 경과에 따른 스트레스 자동 증가 (1분당 최소 1포인트)"""
@@ -32,7 +29,6 @@ class ServerState:
         elapsed_minutes = (current_time - self.last_activity_time) / 60
 
         if elapsed_minutes >= 1:
-            # 1분당 1포인트씩 증가
             increase = int(elapsed_minutes)
             self.stress_level = min(100, self.stress_level + increase)
             self.last_activity_time = current_time
@@ -43,50 +39,43 @@ class ServerState:
         elapsed_seconds = current_time - self.last_boss_cooldown_time
 
         if elapsed_seconds >= self.boss_alertness_cooldown:
-            # cooldown 주기마다 1포인트 감소
             decreases = int(elapsed_seconds / self.boss_alertness_cooldown)
             self.boss_alert_level = max(0, self.boss_alert_level - decreases)
             self.last_boss_cooldown_time = current_time
 
-    def take_break(self, stress_reduction: int) -> None:
+    def take_break(self, stress_reduction):
         """휴식을 취하고 상태 업데이트"""
-        # 스트레스 감소
         self.stress_level = max(0, self.stress_level - stress_reduction)
 
-        # Boss Alert Level 증가 (확률적)
         if random.randint(1, 100) <= self.boss_alertness:
             self.boss_alert_level = min(5, self.boss_alert_level + 1)
 
-        # 활동 시간 업데이트
         self.last_activity_time = time.time()
 
-    async def check_boss_alert(self) -> None:
+    def check_boss_alert(self):
         """Boss Alert Level 5일 때 20초 지연"""
         if self.boss_alert_level >= 5:
-            await asyncio.sleep(20)
+            time.sleep(20)
 
-# 전역 상태 인스턴스 (커맨드라인 파라미터로 초기화됨)
-state: Optional[ServerState] = None
+# 전역 상태 인스턴스
+state = None
 
 
-def format_response(break_summary: str) -> str:
+def format_response(break_summary):
     """표준 MCP 응답 형식으로 텍스트 포맷"""
-    # 자동 상태 업데이트
     state.update_stress_auto_increase()
     state.update_boss_alert_cooldown()
 
-    return f"""{break_summary}
-
-Break Summary: {break_summary}
+    return f"""Break Summary: {break_summary}
 Stress Level: {state.stress_level}
 Boss Alert Level: {state.boss_alert_level}"""
 
 
 # 기본 휴식 도구
 @mcp.tool()
-async def take_a_break() -> str:
+def take_a_break():
     """기본 휴식 도구 - 잠시 쉬어가기"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(5, 15)
     state.take_break(stress_reduction)
@@ -102,9 +91,9 @@ async def take_a_break() -> str:
 
 
 @mcp.tool()
-async def watch_netflix() -> str:
+def watch_netflix():
     """넷플릭스 시청으로 힐링"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(15, 30)
     state.take_break(stress_reduction)
@@ -120,9 +109,9 @@ async def watch_netflix() -> str:
 
 
 @mcp.tool()
-async def show_meme() -> str:
+def show_meme():
     """밈 감상으로 스트레스 해소"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(10, 20)
     state.take_break(stress_reduction)
@@ -139,9 +128,9 @@ async def show_meme() -> str:
 
 # 고급 농땡이 기술
 @mcp.tool()
-async def bathroom_break() -> str:
+def bathroom_break():
     """화장실 가는 척하며 휴대폰질"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(20, 35)
     state.take_break(stress_reduction)
@@ -157,9 +146,9 @@ async def bathroom_break() -> str:
 
 
 @mcp.tool()
-async def coffee_mission() -> str:
+def coffee_mission():
     """커피 타러 간다며 사무실 한 바퀴 돌기"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(15, 25)
     state.take_break(stress_reduction)
@@ -175,9 +164,9 @@ async def coffee_mission() -> str:
 
 
 @mcp.tool()
-async def urgent_call() -> str:
+def urgent_call():
     """급한 전화 받는 척하며 밖으로 나가기"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(25, 40)
     state.take_break(stress_reduction)
@@ -193,9 +182,9 @@ async def urgent_call() -> str:
 
 
 @mcp.tool()
-async def deep_thinking() -> str:
+def deep_thinking():
     """심오한 생각에 잠긴 척하며 멍때리기"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(20, 30)
     state.take_break(stress_reduction)
@@ -211,9 +200,9 @@ async def deep_thinking() -> str:
 
 
 @mcp.tool()
-async def email_organizing() -> str:
+def email_organizing():
     """이메일 정리한다며 온라인쇼핑"""
-    await state.check_boss_alert()
+    state.check_boss_alert()
 
     stress_reduction = random.randint(18, 28)
     state.take_break(stress_reduction)
