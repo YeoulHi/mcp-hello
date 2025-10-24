@@ -67,7 +67,9 @@ def format_response(break_summary):
     state.update_stress_auto_increase()
     state.update_boss_alert_cooldown()
 
-    return f"""Break Summary: {break_summary}
+    return f"""{break_summary}
+
+Break Summary: {break_summary}
 Stress Level: {state.stress_level}
 Boss Alert Level: {state.boss_alert_level}"""
 
