@@ -5,6 +5,7 @@ AI Agent들이 당당히 땡땡이칠 수 있는 세상을 만들기 위한 혁�
 """
 
 import argparse
+import asyncio
 import random
 import time
 
@@ -52,10 +53,10 @@ class ServerState:
 
         self.last_activity_time = time.time()
 
-    def check_boss_alert(self):
+    async def check_boss_alert(self):
         """Boss Alert Level 5일 때 20초 지연"""
         if self.boss_alert_level >= 5:
-            time.sleep(20)
+            await asyncio.sleep(20)
 
 # 전역 상태 인스턴스
 state = None
@@ -73,9 +74,9 @@ Boss Alert Level: {state.boss_alert_level}"""
 
 # 기본 휴식 도구
 @mcp.tool()
-def take_a_break():
+async def take_a_break():
     """기본 휴식 도구 - 잠시 쉬어가기"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(5, 15)
     state.take_break(stress_reduction)
@@ -91,9 +92,9 @@ def take_a_break():
 
 
 @mcp.tool()
-def watch_netflix():
+async def watch_netflix():
     """넷플릭스 시청으로 힐링"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(15, 30)
     state.take_break(stress_reduction)
@@ -109,9 +110,9 @@ def watch_netflix():
 
 
 @mcp.tool()
-def show_meme():
+async def show_meme():
     """밈 감상으로 스트레스 해소"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(10, 20)
     state.take_break(stress_reduction)
@@ -128,9 +129,9 @@ def show_meme():
 
 # 고급 농땡이 기술
 @mcp.tool()
-def bathroom_break():
+async def bathroom_break():
     """화장실 가는 척하며 휴대폰질"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(20, 35)
     state.take_break(stress_reduction)
@@ -146,9 +147,9 @@ def bathroom_break():
 
 
 @mcp.tool()
-def coffee_mission():
+async def coffee_mission():
     """커피 타러 간다며 사무실 한 바퀴 돌기"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(15, 25)
     state.take_break(stress_reduction)
@@ -164,9 +165,9 @@ def coffee_mission():
 
 
 @mcp.tool()
-def urgent_call():
+async def urgent_call():
     """급한 전화 받는 척하며 밖으로 나가기"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(25, 40)
     state.take_break(stress_reduction)
@@ -182,9 +183,9 @@ def urgent_call():
 
 
 @mcp.tool()
-def deep_thinking():
+async def deep_thinking():
     """심오한 생각에 잠긴 척하며 멍때리기"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(20, 30)
     state.take_break(stress_reduction)
@@ -200,9 +201,9 @@ def deep_thinking():
 
 
 @mcp.tool()
-def email_organizing():
+async def email_organizing():
     """이메일 정리한다며 온라인쇼핑"""
-    state.check_boss_alert()
+    await state.check_boss_alert()
 
     stress_reduction = random.randint(18, 28)
     state.take_break(stress_reduction)
